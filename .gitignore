@@ -1,0 +1,6 @@
+.DS_Store
+work/
+__pycache__/
+.venv/
+# Page images are published as GitHub release assets (scripts/release.py), not kept in git.
+editions/*/pages/

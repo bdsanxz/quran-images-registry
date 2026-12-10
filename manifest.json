@@ -1,0 +1,28 @@
+{
+ "name": "quran-images-registry",
+ "editions": [
+  {
+   "id": "qcf-v2",
+   "title": "QCF V2",
+   "manifest": "editions/qcf-v2/manifest.json",
+   "manifest_sha256": "b09a735b0375615dd4611ca4177d274896921cfe1a921a6f15faca32560cf00b",
+   "pages": 604,
+   "width": 1352,
+   "height": 3270,
+   "total_bytes": 172664517,
+   "release": "qcf-v2-1.0.0"
+  },
+  {
+   "id": "qpc-v4-tajweed",
+   "title": "QPC V4 Tajweed",
+   "manifest": "editions/qpc-v4-tajweed/manifest.json",
+   "manifest_sha256": "9be7e3152ce581f076fb938d8e422cf977c68e292354a9ce7d8023a79eb77b71",
+   "pages": 604,
+   "width": 1352,
+   "height": 3270,
+   "total_bytes": 195639330,
+   "release": "qpc-v4-tajweed-1.0.0"
+  }
+ ],
+ "version": "1.0.0"
+}

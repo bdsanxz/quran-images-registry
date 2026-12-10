@@ -1,0 +1,29 @@
+quran-images-registry
+Copyright 2026 bdsanxz
+
+This product's own work (the scripts in scripts/, the manifest format and the documentation) is
+licensed under the Apache License, Version 2.0 (see LICENSE).
+
+The page images (editions/*/pages/) and the glyph boxes (editions/*/boxes/) are NOT licensed under the
+Apache License. They are listed here so their origin and rights are clear:
+
+1. Page images
+   Rendered from the Madinah Mushaf page fonts of the King Fahd Glorious Quran Printing Complex
+   (KFGQPC), Al-Madinah Al-Munawwarah:
+   - edition qcf-v2: QCF V2 page fonts (1421 AH print);
+   - edition qpc-v4-tajweed: QPC V4 tajweed page fonts, whose colour tables hold the tajweed colours.
+   The fonts state "King Fahad Complex, All rights reserved." and carry no licence text. The
+   calligraphy, the fonts and the pages belong to KFGQPC (https://qurancomplex.gov.sa). This repository
+   does not grant any right in them. The rendered pixels are stored unchanged, as lossless WebP.
+
+2. Renderer, layout and glyph data
+   The images and boxes were produced by quran-image-generator
+   (https://github.com/NedaaDevs/quran-image-generator), by NedaaDevs, MIT licence, run unmodified at
+   commit 6053730208877d96e03ec5b564278e53e34d1ff0 with its release assets. It is not included here.
+   The page fonts, the word-by-word glyph codes and the mushaf layouts (qpc-v2-15-lines,
+   qpc-v4-tajweed-15-lines) come from the Quranic Universal Library (QUL) by Tarteel AI
+   (https://qul.tarteel.ai), which lists the licence of these resources as not yet confirmed.
+
+With thanks to NedaaDevs for quran-image-generator, to Tarteel AI for the Quranic Universal Library,
+to Quran.com for quran.com-images, which showed the approach, and to the King Fahd Glorious Quran
+Printing Complex for the Madinah Mushaf.
