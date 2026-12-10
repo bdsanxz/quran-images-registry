@@ -60,7 +60,15 @@ def main():
         return
     title = f"{man['title']} {man['version']}"
     notes = f"{man['mushaf']}. Page images: see README and NOTICE; they are not under the Apache License."
-    subprocess.run(["gh", "release", "create", tag, "--repo", REPO, "--title", title, "--notes", notes], check=True)
+    view = subprocess.run(["gh", "release", "view", tag, "--repo", REPO, "--json", "assets",
+                           "-q", '.assets[] | select(.state == "uploaded") | "\\(.name) \\(.size)"'],
+                          capture_output=True, text=True)
+    if view.returncode != 0:
+        subprocess.run(["gh", "release", "create", tag, "--repo", REPO, "--title", title, "--notes", notes], check=True)
+    else:
+        # Resume: skip assets already uploaded with the same size (the manifest is always re-sent).
+        have = {line.rsplit(" ", 1)[0]: int(line.rsplit(" ", 1)[1]) for line in view.stdout.split("\n") if line}
+        assets = [a for a in assets if a == str(man_file) or have.get(Path(a).name) != Path(a).stat().st_size]
     for i in range(0, len(assets), 50):
         subprocess.run(["gh", "release", "upload", tag, "--repo", REPO, "--clobber", *assets[i:i + 50]], check=True)
         print(f"uploaded {min(i + 50, len(assets))}/{len(assets)}", flush=True)
